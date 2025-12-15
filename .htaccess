@@ -1,0 +1,43 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Set base directory
+RewriteBase /nigat-tech/
+
+# Remove .php extension from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Redirect to pages directory without showing it
+RewriteRule ^about$ pages/about.php [L]
+RewriteRule ^services$ pages/services.php [L]
+RewriteRule ^blog$ pages/blog.php [L]
+RewriteRule ^promotions$ pages/promotions.php [L]
+RewriteRule ^contact$ pages/contact.php [L]
+RewriteRule ^order$ pages/order-process.php [L]
+
+# Admin panel URLs
+RewriteRule ^admin/login$ admin/index.php [L]
+RewriteRule ^admin/dashboard$ admin/dashboard.php [L]
+RewriteRule ^admin/logout$ admin/logout.php [L]
+
+# Security - Deny access to includes directory
+RewriteRule ^includes/ - [F,L]
+
+# Error pages
+ErrorDocument 404 /nigat-tech/pages/404.php
+ErrorDocument 500 /nigat-tech/pages/500.php
+
+# Prevent directory listing
+Options -Indexes
+
+# Security headers
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"
+
+# Caching for static files
+<FilesMatch "\.(css|js|jpg|jpeg|png|gif|ico)$">
+    Header set Cache-Control "max-age=2592000, public"
+</FilesMatch>
